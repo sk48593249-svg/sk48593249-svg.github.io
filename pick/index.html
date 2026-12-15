@@ -52,44 +52,46 @@
 </div>
 <script>
 const L = "https://link.coupang.com/a/";
+// 2026-12-15 플랫폼별 페이지: ?ch=yt(유튜브) / clip(네이버 클립) / th(스레드). 없으면 인스타 링크.
+const CH = new URLSearchParams(location.search).get("ch");
 const LINES = [
   { no: 1, title: "겨울 난방·단열", tag: "외풍·난방비", items: [
-    { n: 101, name: "창문 단열 뽁뽁이", sub: "창문 외풍 막기", url: L + "i9hFPuGBQi" },
-    { n: 102, name: "실리콘 문풍지", sub: "문틈 바람 막기", url: L + "i9hIRRvLlA" },
-    { n: 103, name: "탄소매트 (전기장판)", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNxPX4fc" },
-    { n: 104, name: "온수매트", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNUB37PU" },
-    { n: 105, name: "석영관 히터 (신일 SEH-W800S)", sub: "발 시린 책상 밑 히터 게시물", url: L + "jnL8surzFI" },
-    { n: 106, name: "충전식 손난로 (티엘팩토리 RY-HW5000)", sub: "일회용 핫팩 말고 충전 손난로 게시물", url: L + "juDWsOVkBg" },
+    { n: 101, name: "창문 단열 뽁뽁이", sub: "창문 외풍 막기", url: L + "i9hFPuGBQi" , u: { yt: L + "juLa5QGjS0", clip: L + "juLmigkQOy", th: L + "juLxOIiO2S" } },
+    { n: 102, name: "실리콘 문풍지", sub: "문틈 바람 막기", url: L + "i9hIRRvLlA" , u: { yt: L + "juLbFpF0Am", clip: L + "juLmQegw7o", th: L + "juLyoZPSSa" } },
+    { n: 103, name: "탄소매트 (전기장판)", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNxPX4fc" , u: { yt: L + "juLcdOxVW8", clip: L + "juLnqfjc6K", th: L + "juLyWU9g7M" } },
+    { n: 104, name: "온수매트", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNUB37PU" , u: { yt: L + "juLcMyQTS0", clip: L + "juLnXbt1mS", th: L + "juLzudTtg4" } },
+    { n: 105, name: "석영관 히터 (신일 SEH-W800S)", sub: "발 시린 책상 밑 히터 게시물", url: L + "jnL8surzFI" , u: { yt: L + "juLdjpDhtI", clip: L + "juLou4A7KS", th: L + "juLz1ylgcK" } },
+    { n: 106, name: "충전식 손난로 (티엘팩토리 RY-HW5000)", sub: "일회용 핫팩 말고 충전 손난로 게시물", url: L + "juDWsOVkBg" , u: { yt: L + "juLdQFGB8C", clip: L + "juLo14kcbQ", th: L + "juLAziT86m" } },
   ]},
   { no: 2, title: "결로·습도·곰팡이", tag: "실내 온도·습도", items: [
-    { n: 201, name: "카스 디지털 온습도계 T023 (2개)", sub: "결로·보일러 온도 영상", url: L + "js1z8eccFg" },
-    { n: 202, name: "카스 디지털 온습도계 T025", sub: "가성비 1개", url: L + "js1AucV8yy" },
-    { n: 203, name: "가습기 틈새 청소솔", sub: "가습기 청소 영상", url: L + "i9eqSRboBw" },
+    { n: 201, name: "카스 디지털 온습도계 T023 (2개)", sub: "결로·보일러 온도 영상", url: L + "js1z8eccFg" , u: { yt: L + "juLeXbxJF6", clip: L + "juLqec2kAC", th: L + "juLBGn8fF6" } },
+    { n: 202, name: "카스 디지털 온습도계 T025", sub: "가성비 1개", url: L + "js1AucV8yy" , u: { yt: L + "juLfvEFDZQ", clip: L + "juLqN4HDZA", th: L + "juLCdzMtzM" } },
+    { n: 203, name: "가습기 틈새 청소솔", sub: "가습기 청소 영상", url: L + "i9eqSRboBw" , u: { yt: L + "juLf4vDRe0", clip: L + "juLrmBQbIG", th: L + "juLCL3rVRs" } },
   ]},
   { no: 3, title: "동파 방지", tag: "수도·계량기", items: [
-    { n: 301, name: "코멧 동파방지 보온커버 (2개)", sub: "가성비", url: L + "js1AQNVinc" },
-    { n: 302, name: "싱글레이드 수도 계량기 보온 커버", sub: "계량기 동파 영상", url: L + "js1BdEYsoK" },
+    { n: 301, name: "코멧 동파방지 보온커버 (2개)", sub: "가성비", url: L + "js1AQNVinc" , u: { yt: L + "juLgBkPwg8", clip: L + "juLrVx10kC", th: L + "juLDAKI1gi" } },
+    { n: 302, name: "싱글레이드 수도 계량기 보온 커버", sub: "계량기 동파 영상", url: L + "js1BdEYsoK" , u: { yt: L + "juLg9PpFPE", clip: L + "juLstP5yzQ", th: L + "juLEObrMKO" } },
   ]},
   { no: 4, title: "자동차 겨울템", tag: "방전·시동", items: [
-    { n: 401, name: "점프스타터", sub: "겨울 시동 안 걸릴 때", url: L + "jfrXSPVsQ0" },
+    { n: 401, name: "점프스타터", sub: "겨울 시동 안 걸릴 때", url: L + "jfrXSPVsQ0" , u: { yt: L + "juLhHiufGS", clip: L + "juLs2vAZAO", th: L + "juLFmP4ITc" } },
   ]},
   { no: 5, title: "세탁·패딩 관리", tag: "패딩 빨래", items: [
-    { n: 501, name: "울샴푸 다운워시", sub: "패딩 세탁 영상", url: L + "jdNimGgMo0" },
-    { n: 502, name: "울드라이어볼", sub: "건조 시간 단축", url: L + "jdNiM2pueq" },
+    { n: 501, name: "울샴푸 다운워시", sub: "패딩 세탁 영상", url: L + "jdNimGgMo0" , u: { yt: L + "juLiUNXCXk", clip: L + "juLur1RvnU", th: L + "juLGHJo4XI" } },
+    { n: 502, name: "울드라이어볼", sub: "건조 시간 단축", url: L + "jdNiM2pueq" , u: { yt: L + "juLjstwyxo", clip: L + "juLuZd3hfw", th: L + "juLHhELa3w" } },
   ]},
   { no: 6, title: "송년회 시즌", tag: "다음 날 운전 전", items: [
-    { n: 601, name: "휴대용 음주측정기 Mankiw", sub: "숙취 운전 영상", url: L + "jthLhPRYvk" },
-    { n: 602, name: "CozyTemp 음주측정기", sub: "가성비", url: L + "jthLLCTPS8" },
+    { n: 601, name: "휴대용 음주측정기 Mankiw", sub: "숙취 운전 영상", url: L + "jthLhPRYvk" , u: { yt: L + "juLj1LKggK", clip: L + "juLvwenceO", th: L + "juLHQLUwIm" } },
+    { n: 602, name: "CozyTemp 음주측정기", sub: "가성비", url: L + "jthLLCTPS8" , u: { yt: L + "juLky1V4fs", clip: L + "juLv4D5UZM", th: L + "juLIpPm5Gm" } },
   ]},
   { no: 7, title: "홈트", tag: "집에서 운동", items: [
-    { n: 701, name: "홈트 요가매트", sub: "홈트 영상", url: L + "i9hLRxssNg" },
+    { n: 701, name: "홈트 요가매트", sub: "홈트 영상", url: L + "i9hLRxssNg" , u: { yt: L + "juLk6pGdIi", clip: L + "juLwB2NGSq", th: L + "juLIYk5DK8" } },
   ]},
 ];
 const list = document.getElementById("list");
 for (const ln of LINES) {
   const d = document.createElement("details"); d.dataset.line = ln.no;
   d.innerHTML = `<summary><span>📌 ${ln.no}번 라인 · ${ln.title} <span class="tag">${ln.tag}</span></span><span class="arrow">펼치기 ▼</span></summary>` +
-    ln.items.map(it => `<a class="item" data-n="${it.n}" href="${it.url}" target="_blank" rel="sponsored noopener"><span class="num">${it.n}번</span><span class="name">${it.name}<small>${it.sub}</small></span><span class="go">보기 ›</span></a>`).join("");
+    ln.items.map(it => `<a class="item" data-n="${it.n}" href="${(CH && it.u && it.u[CH]) || it.url}" target="_blank" rel="sponsored noopener"><span class="num">${it.n}번</span><span class="name">${it.name}<small>${it.sub}</small></span><span class="go">보기 ›</span></a>`).join("");
   list.appendChild(d);
 }
 const q = document.getElementById("q"), empty = document.getElementById("empty");
