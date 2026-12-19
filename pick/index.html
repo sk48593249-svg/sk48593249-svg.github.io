@@ -2,53 +2,91 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>살림템 노트 | 영상 속 제품 번호로 찾기</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#faf8f4">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
-  :root { --ink:#1f2328; --sub:#6b7280; --line:#e5e7eb; --bg:#f7f6f3; --accent:#e8590c; --card:#fff; }
+  :root { --ink:#1c1b19; --sub:#6f6b64; --line:#e7e3dc; --bg:#faf8f4; --card:#fff; --accent:#c2410c; --accent-soft:#fdf0e8; --naver:#03a94d; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); }
-  .wrap { max-width:560px; margin:0 auto; padding:16px 14px 60px; }
-  .notice { font-size:12px; color:var(--sub); background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; line-height:1.5; }
-  header { text-align:center; padding:22px 0 10px; }
-  header h1 { font-size:22px; margin:0 0 6px; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); letter-spacing:-0.01em; }
+  a { color:inherit; }
+  .wrap { max-width:640px; margin:0 auto; padding:12px 14px 48px; }
+  .notice { font-size:12.5px; line-height:1.55; color:#5a3a1a; background:#fff7ed; border:1px solid #f3d9bf; border-radius:10px; padding:10px 12px; }
+  .notice b { color:#7c2d12; }
+  header { padding:20px 2px 6px; }
+  .brand { font-size:13px; font-weight:700; color:var(--accent); letter-spacing:0.02em; }
+  header h1 { font-size:23px; line-height:1.3; margin:4px 0 6px; font-weight:800; }
   header p { margin:0; color:var(--sub); font-size:14px; line-height:1.5; }
-  .search { position:sticky; top:0; background:var(--bg); padding:10px 0; z-index:5; }
-  .search input { width:100%; font-size:18px; padding:13px 14px; border:2px solid var(--ink); border-radius:12px; outline:none; }
-  .search input:focus { border-color:var(--accent); }
-  .hint { font-size:12px; color:var(--sub); margin-top:6px; text-align:center; }
-  details { background:var(--card); border:1px solid var(--line); border-radius:12px; margin:10px 0; overflow:hidden; }
-  summary { list-style:none; cursor:pointer; padding:14px; font-weight:700; font-size:16px; display:flex; justify-content:space-between; align-items:center; }
-  summary::-webkit-details-marker { display:none; }
-  summary .tag { font-size:12px; color:var(--sub); font-weight:400; }
-  summary .arrow { color:var(--accent); font-size:13px; }
-  details[open] summary .arrow { transform:rotate(180deg); }
-  a.item { display:flex; gap:10px; align-items:center; padding:12px 14px; border-top:1px solid var(--line); text-decoration:none; color:var(--ink); }
-  a.item:active { background:#fff4ec; }
-  .num { flex:none; min-width:52px; text-align:center; font-weight:800; color:#fff; background:var(--accent); border-radius:8px; padding:6px 4px; font-size:14px; }
-  .name { font-size:15px; line-height:1.4; }
-  .name small { display:block; color:var(--sub); font-size:12px; }
-  .go { margin-left:auto; flex:none; font-size:13px; color:var(--accent); font-weight:700; }
-  .hit { outline:3px solid var(--accent); }
-  .empty { text-align:center; color:var(--sub); padding:20px; display:none; }
-  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:24px; line-height:1.6; }
+  .search { position:sticky; top:0; z-index:10; background:var(--bg); padding:10px 0 8px; margin:0 -14px; padding-left:14px; padding-right:14px; }
+  .box { display:flex; align-items:center; background:#fff; border:2px solid var(--ink); border-radius:14px; overflow:hidden; }
+  .box input { flex:1; min-width:0; font:inherit; font-size:17px; padding:13px 14px; border:0; outline:none; background:transparent; }
+  .box button { flex:none; font:inherit; font-size:15px; font-weight:700; border:0; background:var(--ink); color:#fff; padding:0 18px; align-self:stretch; cursor:pointer; }
+  .box:focus-within { border-color:var(--accent); }
+  .box:focus-within button { background:var(--accent); }
+  .chips { display:flex; gap:6px; overflow-x:auto; padding:10px 0 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:none; font:inherit; font-size:13.5px; padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; white-space:nowrap; }
+  .chip.on { background:var(--ink); border-color:var(--ink); color:#fff; font-weight:700; }
+  .status { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--sub); margin:12px 2px 8px; min-height:20px; }
+  .status button { font:inherit; font-size:13px; border:0; background:none; color:var(--accent); font-weight:700; padding:0; cursor:pointer; }
+  .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  @media (min-width:560px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  .card { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; scroll-margin-top:150px; transition:box-shadow .2s, border-color .2s; }
+  .card.hit { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent); }
+  .thumb { display:block; text-decoration:none; position:relative; aspect-ratio:1/1; background:#f1ede6; overflow:hidden; }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .ph { width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px; color:#8a8378; }
+  .ph strong { font-size:19px; font-weight:800; color:#9a9184; padding:0 10px; text-align:center; line-height:1.3; }
+  .ph span { font-size:12px; }
+  .no { position:absolute; left:8px; top:8px; background:var(--ink); color:#fff; font-size:12.5px; font-weight:800; padding:4px 8px; border-radius:7px; }
+  .new { position:absolute; right:8px; top:8px; background:#fff; color:var(--accent); border:1px solid var(--accent); font-size:11px; font-weight:800; padding:2px 6px; border-radius:6px; }
+  .body { display:flex; flex-direction:column; gap:4px; padding:10px 11px 11px; flex:1; }
+  .kw { font-size:12px; color:var(--accent); font-weight:700; }
+  .name { font-size:14.5px; font-weight:700; line-height:1.35; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .desc { font-size:12.5px; color:var(--sub); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .buy { margin-top:auto; display:block; text-align:center; text-decoration:none; font-size:14px; font-weight:800; color:#fff; background:var(--accent); border-radius:10px; padding:10px 6px; }
+  .buy.nv { background:var(--naver); }
+  .buy:active { opacity:.85; }
+  .card[hidden] { display:none; }
+  .spacer { height:6px; }
+  .empty { display:none; text-align:center; color:var(--sub); font-size:14px; line-height:1.6; padding:28px 10px; background:#fff; border:1px dashed var(--line); border-radius:14px; }
+  .follow { margin-top:28px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 16px; }
+  .follow h2 { font-size:18px; margin:0 0 6px; font-weight:800; }
+  .follow p { margin:0 0 14px; color:var(--sub); font-size:14px; line-height:1.5; }
+  .follow a.ig { display:inline-block; text-decoration:none; background:var(--ink); color:#fff; font-weight:800; font-size:15px; padding:12px 22px; border-radius:12px; }
+  .follow a.blog { display:block; margin-top:12px; font-size:13px; color:var(--sub); }
+  footer { text-align:center; color:var(--sub); font-size:12px; margin-top:18px; line-height:1.6; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="notice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. "(네이버)" 표시 제품은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다. 가격과 할인은 쿠팡에서 수시로 바뀌니 구매 전 꼭 확인하세요.</div>
+  <div class="notice"><b>광고 안내</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. "(네이버)" 표시 제품은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다. 가격과 할인은 쿠팡에서 수시로 바뀌니 구매 전 꼭 확인하세요.</div>
   <header>
-    <h1>🏠 살림템 노트</h1>
-    <p>영상에 나온 제품을 <b>번호</b>로 찾아보세요<br>인스타 @salim_review_note · 유튜브 제주사장 생활백서</p>
+    <div class="brand">살림템 노트</div>
+    <h1>영상 속 제품, 번호로 찾기</h1>
+    <p>댓글·DM으로 받은 번호나 제품 이름을 넣어 보세요.</p>
   </header>
   <div class="search">
-    <input id="q" type="search" inputmode="numeric" placeholder="영상 번호 입력 (예: 201)" autocomplete="off">
-    <div class="hint">번호를 넣으면 바로 그 제품이 보여요 · 아래 라인을 눌러 펼쳐 보세요</div>
+    <form class="box" id="f" role="search">
+      <input id="q" type="search" enterkeyhint="search" placeholder="번호나 단어 입력 (예: 201, 손난로)" autocomplete="off" aria-label="번호 또는 단어">
+      <button type="submit">찾기</button>
+    </form>
+    <div class="chips" id="chips"></div>
   </div>
-  <div id="list"></div>
-  <div class="empty" id="empty">그 번호는 아직 없어요. 영상 설명란의 번호를 다시 확인해 주세요.</div>
-  <footer><a href="https://blog.naver.com/jatuck0703" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:10px;padding:10px 16px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;color:#1f2328;text-decoration:none;font-weight:700">📝 고르는 법·후기 정리는 블로그에서 보기</a><br>제품 정보는 쿠팡 판매 페이지 기준이며, 사용 후기는 쿠팡 리뷰를 참고했어요.<br>문의: 인스타 DM @salim_review_note</footer>
+  <div class="status"><span id="count"></span><button type="button" id="all" hidden>전체 보기</button></div>
+  <div class="grid" id="list"></div>
+  <div class="empty" id="empty">찾는 제품이 아직 없어요.<br>번호를 다시 확인하거나 다른 단어로 찾아 보세요.</div>
+  <section class="follow">
+    <h2>팔로우해 두면 매일 살림템 하나씩</h2>
+    <p>겨울 난방·결로·세탁처럼 집에서 바로 쓰는 제품을<br>매일 짧은 영상으로 정리해요.</p>
+    <a class="ig" href="https://www.instagram.com/salim_review_note/" target="_blank" rel="noopener">인스타 @salim_review_note 팔로우</a>
+    <a class="blog" href="https://blog.naver.com/jatuck0703" target="_blank" rel="noopener">고르는 법·후기 정리는 블로그에서 보기 ›</a>
+  </section>
+  <footer>제품 정보와 가격은 쿠팡·네이버 기준이며 수시로 바뀔 수 있어요. 후기는 쿠팡 리뷰를 참고했어요.<br>문의: 인스타 DM @salim_review_note</footer>
 </div>
 <script>
 const L = "https://link.coupang.com/a/";
@@ -103,27 +141,79 @@ const LINES = [
     { n: 701, name: "홈트 요가매트", sub: "홈트 영상", url: L + "i9hLRxssNg" , u: { yt: L + "juLk6pGdIi", clip: L + "juLwB2NGSq", th: L + "juLIYk5DK8" } },
   ]},
 ];
-const list = document.getElementById("list");
-for (const ln of LINES) {
-  const d = document.createElement("details"); d.dataset.line = ln.no;
-  d.innerHTML = `<summary><span>📌 ${ln.no}번 라인 · ${ln.title} <span class="tag">${ln.tag}</span></span><span class="arrow">펼치기 ▼</span></summary>` +
-    ln.items.map(it => `<a class="item" data-n="${it.n}" href="${(CH && it.u && it.u[CH]) || it.url}" target="_blank" rel="sponsored noopener"><span class="num">${it.n}번</span><span class="name">${it.name}<small>${it.sub}</small></span><span class="go">보기 ›</span></a>`).join("");
-  list.appendChild(d);
+// ===== 2026-12-20 자료실형 개편: 아래는 화면 그리기. 새 제품은 위 LINES에만 넣으면 된다. =====
+// (선택) 항목에 kw:"검색 단어", img:"img/번호.jpg", d:"2026-12-20" 을 넣을 수 있다. 없어도 된다.
+// 썸네일: pick/img/번호.jpg 가 있으면 IMG 목록에 번호를 넣는다. 등록일 없는 새 항목은 맨 앞(최신)에 보인다.
+const IMG = [101,102,105,106,112,113,203,204,401,501,502,701];
+const ADDED = {101:"2026-12-14",102:"2026-12-14",103:"2026-12-14",104:"2026-12-14",105:"2026-12-15",106:"2026-12-15",107:"2026-12-15",108:"2026-12-16",109:"2026-12-16",110:"2026-12-16",111:"2026-12-16",112:"2026-12-16",113:"2026-12-17",114:"2026-12-18",115:"2026-12-19",116:"2026-12-19",201:"2026-12-14",202:"2026-12-14",203:"2026-12-14",204:"2026-12-16",205:"2026-12-19",301:"2026-12-14",302:"2026-12-14",401:"2026-12-14",402:"2026-12-16",403:"2026-12-16",404:"2026-12-16",501:"2026-12-14",502:"2026-12-14",503:"2026-12-16",601:"2026-12-14",602:"2026-12-14",701:"2026-12-14"};
+const KW = {101:"뽁뽁이",102:"문풍지",103:"전기장판",104:"온수매트",105:"히터",106:"손난로",107:"손난로",108:"문풍지",109:"문풍지",110:"난방텐트",111:"난방텐트",112:"히터",113:"발난로",114:"온열매트",115:"발난로",116:"전기담요",201:"온습도계",202:"온습도계",203:"틈새솔",204:"물기 흡입기",205:"결로 테이프",301:"동파 방지",302:"계량기 커버",401:"점프스타터",402:"스노우체인",403:"스노우체인",404:"스노우체인",501:"다운워시",502:"드라이어볼",503:"보풀",601:"음주측정기",602:"음주측정기",701:"요가매트"};
+const ALL = [];
+LINES.forEach((ln, li) => ln.items.forEach((it, ii) => ALL.push({ ...it, line: ln.no, lineTitle: ln.title, lineTag: ln.tag, kw: it.kw || KW[it.n] || "", d: it.d || ADDED[it.n] || "", ord: li * 1000 + ii })));
+// 최신순: 등록일 없는(새로 넣은) 항목 먼저, 그다음 등록일 최근 순, 같은 날이면 나중에 넣은 것 먼저
+ALL.sort((a, b) => (!a.d && b.d) ? -1 : (a.d && !b.d) ? 1 : (a.d !== b.d ? (a.d < b.d ? 1 : -1) : b.ord - a.ord));
+const newest = ALL.map(x => x.d).filter(Boolean).sort().pop();
+const $ = id => document.getElementById(id);
+const list = $("list"), q = $("q"), empty = $("empty"), count = $("count"), allBtn = $("all"), chips = $("chips");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const linkOf = it => (CH && it.u && it.u[CH]) || it.url;
+list.innerHTML = ALL.map(it => {
+  const href = linkOf(it), nv = /naver\./.test(href);
+  const img = it.img || (IMG.includes(it.n) ? `img/${it.n}.jpg` : "");
+  const thumb = img ? `<img src="${img}" alt="" loading="lazy" decoding="async" width="320" height="320">` : `<div class="ph"><strong>${esc(it.kw || it.lineTitle)}</strong><span>${esc(it.lineTitle)}</span></div>`;
+  const isNew = !it.d || it.d === newest;
+  return `<article class="card" id="${it.n}" data-n="${it.n}" data-line="${it.line}" data-s="${esc((it.n + " " + it.kw + " " + it.name + " " + it.sub + " " + it.lineTitle + " " + it.lineTag).replace(/\s+/g, "").toLowerCase())}">
+<a class="thumb" href="${href}" target="_blank" rel="sponsored noopener" tabindex="-1">${thumb}<span class="no">No.${it.n}</span>${isNew ? '<span class="new">NEW</span>' : ""}</a>
+<div class="body">${it.kw ? `<div class="kw">#${esc(it.kw)}</div>` : ""}<div class="name">${esc(it.name)}</div><div class="desc">${esc(it.sub)}</div><div class="spacer"></div>
+<a class="buy${nv ? " nv" : ""}" data-n="${it.n}" href="${href}" target="_blank" rel="sponsored noopener">${nv ? "네이버에서 보기" : "쿠팡에서 보기"}</a></div></article>`;
+}).join("");
+const cards = [...list.children];
+chips.innerHTML = `<button class="chip on" data-line="">전체</button>` + LINES.map(ln => `<button class="chip" data-line="${ln.no}">${esc(ln.title)}</button>`).join("");
+let line = "";
+function setChip(v) { line = v; chips.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", c.dataset.line === v)); }
+// "201-205", "201,203", "201 202" 같은 번호 묶음 → 번호 목록
+function nums(v) {
+  const out = [];
+  for (const part of v.split(/[,\s]+/).filter(Boolean)) {
+    const m = part.match(/^(\d{3})(?:[-~](\d{3}))?$/); if (!m) return null;
+    const a = +m[1], b = m[2] ? +m[2] : a; if (b < a || b - a > 50) return null;
+    for (let i = a; i <= b; i++) out.push(i);
+  }
+  return out.length ? out : null;
 }
-const q = document.getElementById("q"), empty = document.getElementById("empty");
-function find(v) {
-  v = (v || "").replace(/[^0-9]/g, "");
-  document.querySelectorAll(".hit").forEach(e => e.classList.remove("hit"));
-  empty.style.display = "none";
-  if (!v) return;
-  const el = document.querySelector(`a.item[data-n="${v}"]`);
-  if (!el) { if (v.length >= 3) empty.style.display = "block"; return; }
-  el.closest("details").open = true; el.classList.add("hit");
-  el.scrollIntoView({ behavior: "smooth", block: "center" });
+function show(test, label) {
+  let k = 0;
+  cards.forEach(c => { const on = test(c); c.hidden = !on; if (on) k++; c.classList.remove("hit"); });
+  empty.style.display = k ? "none" : "block";
+  count.textContent = label ? `${label} · ${k}개` : `최신순 · ${k}개`;
+  allBtn.hidden = !label;
+  return k;
 }
-q.addEventListener("input", e => find(e.target.value));
-const h = new URLSearchParams(location.search).get("n") || location.hash.replace("#", "");
-if (h) { q.value = h; find(h); } else { list.querySelector("details").open = true; }
+function find(raw, jump) {
+  const v = (raw || "").trim();
+  if (!v) { show(c => !line || c.dataset.line === line); return; }
+  setChip("");
+  const ns = nums(v.replace(/번/g, ""));
+  if (ns && ns.length === 1) {
+    const el = cards.find(c => +c.dataset.n === ns[0]);
+    if (el) { show(() => true, `${ns[0]}번`); el.classList.add("hit"); if (jump !== false) el.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    show(() => false, `${ns[0]}번`); return;
+  }
+  if (ns) { show(c => ns.includes(+c.dataset.n), `${ns[0]}~${ns[ns.length - 1]}번 모음`); window.scrollTo({ top: 0 }); return; }
+  const key = v.replace(/\s+/g, "").toLowerCase();
+  if (/^\d{1,2}$/.test(key)) { show(c => c.dataset.n.startsWith(key), `${key}로 시작하는 번호`); return; }
+  show(c => c.dataset.s.includes(key), `'${v}' 찾기`);
+}
+q.addEventListener("input", e => { const v = e.target.value.trim(); if (/^\d{3}$/.test(v.replace(/번/g, "")) || !/^\d+$/.test(v)) find(v, true); else find(v, false); });
+$("f").addEventListener("submit", e => { e.preventDefault(); q.blur(); find(q.value, true); });
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; q.value = ""; setChip(b.dataset.line); find(""); history.replaceState(null, "", location.pathname + location.search.replace(/([?&])n=[^&]*&?/, "$1").replace(/[?&]$/, "")); });
+allBtn.addEventListener("click", () => { q.value = ""; setChip(""); find(""); window.scrollTo({ top: 0, behavior: "smooth" }); });
+// 예전 DM·영상 링크: ?n=201, #201, 그리고 BEST 모음 ?n=201-205 / #201-205
+function fromUrl() {
+  const h = new URLSearchParams(location.search).get("n") || decodeURIComponent(location.hash.replace("#", ""));
+  if (h) { q.value = h; find(h, true); } else find("");
+}
+window.addEventListener("hashchange", fromUrl);
+fromUrl();
 </script>
 </body>
 </html>
