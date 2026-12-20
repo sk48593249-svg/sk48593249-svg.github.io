@@ -64,6 +64,14 @@
   ::selection { background:var(--accent-soft); color:var(--ink); }
   .status span { font-variant-numeric:tabular-nums; }
   footer { text-align:center; color:var(--sub); font-size:12px; margin-top:18px; line-height:1.6; }
+  /* 2026-12-21 나우플레인·노션 자료: 번호 하나 찾으면 '다음으로 많이 본 살림템 3개' */
+  .next { grid-column:1/-1; margin-top:4px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 12px 12px; }
+  .next h2 { font-size:16px; font-weight:800; margin:0 0 2px; }
+  .next p { margin:0 0 10px; font-size:12px; color:var(--sub); }
+  .next .row { display:flex; flex-direction:column; gap:8px; }
+  .next button { font:inherit; text-align:left; display:flex; gap:10px; align-items:center; min-height:44px; width:100%; background:var(--accent-soft); border:0; border-radius:10px; padding:8px 12px; cursor:pointer; color:var(--ink); }
+  .next button b { flex:none; font-size:13px; color:#fff; background:var(--ink); border-radius:6px; padding:2px 7px; font-variant-numeric:tabular-nums; }
+  .next button span { font-size:14px; font-weight:700; line-height:1.35; }
 </style>
 </head>
 <body>
@@ -84,6 +92,11 @@
   <div class="status"><span id="count"></span><button type="button" id="all" hidden>전체 보기</button></div>
   <div class="grid" id="list"></div>
   <div class="empty" id="empty">찾는 제품이 아직 없어요.<br>번호를 다시 확인하거나 다른 단어로 찾아 보세요.</div>
+  <section class="next" id="next" hidden aria-label="다음으로 많이 본 살림템">
+    <h2>다음으로 많이 본 살림템 3개</h2>
+    <p>살림템 노트 유튜브 쇼츠 조회수 순이에요.</p>
+    <div class="row" id="nextRow"></div>
+  </section>
   <section class="follow">
     <h2>팔로우해 두면 매일 살림템 하나씩</h2>
     <p>겨울 난방·결로·세탁처럼 집에서 바로 쓰는 제품을<br>매일 짧은 영상으로 정리해요.</p>
@@ -185,7 +198,20 @@ function nums(v) {
   }
   return out.length ? out : null;
 }
+// 2026-12-21 나우플레인·노션 자료: 번호 하나를 찾으면 아래에 '다음으로 많이 본 살림템 3개'를 보여 준다.
+// POP = 유튜브 쇼츠 조회수 순(성과분석.md 12-19 하루 평균 조회 기준). 지어내지 말고 성과분석이 바뀌면 순서만 고친다.
+const POP = [102, 601, 106, 107, 114, 602];
+const nextBox = $("next"), nextRow = $("nextRow");
+function showNext(n, el) {
+  const pick = POP.filter(x => x !== n).map(x => ALL.find(it => it.n === x)).filter(Boolean).slice(0, 3);
+  if (!n || pick.length < 3) { nextBox.hidden = true; return; }
+  nextRow.innerHTML = pick.map(it => `<button type="button" data-n="${it.n}"><b>No.${it.n}</b><span>${esc(it.name)}</span></button>`).join("");
+  if (el) el.after(nextBox);
+  nextBox.hidden = false;
+}
+nextRow.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; q.value = b.dataset.n; find(b.dataset.n, true); });
 function show(test, label) {
+  showNext(0);
   let k = 0;
   cards.forEach(c => { const on = test(c); c.hidden = !on; if (on) k++; c.classList.remove("hit"); });
   empty.style.display = k ? "none" : "block";
@@ -200,7 +226,7 @@ function find(raw, jump) {
   const ns = nums(v.replace(/번/g, ""));
   if (ns && ns.length === 1) {
     const el = cards.find(c => +c.dataset.n === ns[0]);
-    if (el) { show(() => true, `${ns[0]}번`); el.classList.add("hit"); if (jump !== false) el.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    if (el) { show(() => true, `${ns[0]}번`); el.classList.add("hit"); showNext(ns[0], el); if (jump !== false) el.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     show(() => false, `${ns[0]}번`); return;
   }
   if (ns) { show(c => ns.includes(+c.dataset.n), `${ns[0]}~${ns[ns.length - 1]}번 모음`); window.scrollTo({ top: 0 }); return; }
