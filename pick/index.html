@@ -239,8 +239,13 @@ $("f").addEventListener("submit", e => { e.preventDefault(); q.blur(); find(q.va
 chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; q.value = ""; setChip(b.dataset.line); find(""); history.replaceState(null, "", location.pathname + location.search.replace(/([?&])n=[^&]*&?/, "$1").replace(/[?&]$/, "")); });
 allBtn.addEventListener("click", () => { q.value = ""; setChip(""); find(""); window.scrollTo({ top: 0, behavior: "smooth" }); });
 // 예전 DM·영상 링크: ?n=201, #201, 그리고 BEST 모음 ?n=201-205 / #201-205
+// 2026-12-21 매니챗 링크 DM(모든 게시물 공통 자동화) 버튼은 ?n=new — 가장 최근에 넣은 제품 번호로 열고 '다음으로 많이 본 3개'를 같이 보여 준다.
+// IG_NEW = 인스타에 가장 최근 올린(또는 예약한) 제품 번호 — insta_daily_post.ps1 이 게시 성공 때 pick_ig_new.py 로 고치고 push 한다. 0이면 가장 최근에 넣은 번호.
+const IG_NEW = 116;
+function newestN() { if (IG_NEW && ALL.some(it => it.n === IG_NEW)) return IG_NEW; let best = 0, bd = ""; for (const it of ALL) { const d = ADDED[it.n] || ""; if (d > bd || (d === bd && it.n > best)) { bd = d; best = it.n; } } return best; }
 function fromUrl() {
-  const h = new URLSearchParams(location.search).get("n") || decodeURIComponent(location.hash.replace("#", ""));
+  let h = new URLSearchParams(location.search).get("n") || decodeURIComponent(location.hash.replace("#", ""));
+  if (h === "new") h = String(newestN() || "");
   if (h) { q.value = h; find(h, true); } else find("");
 }
 window.addEventListener("hashchange", fromUrl);
