@@ -76,7 +76,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="notice"><b>광고 안내</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. "(네이버)" 표시 제품은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다. 가격과 할인은 쿠팡에서 수시로 바뀌니 구매 전 꼭 확인하세요.</div>
+  <div class="notice"><b>광고 안내</b> · 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. "네이버에서 보기" 버튼 제품은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다. 가격과 할인은 쿠팡·네이버에서 수시로 바뀌니 구매 전 꼭 확인하세요.</div>
   <header>
     <div class="brand">살림템 노트</div>
     <h1>영상 속 제품, 번호로 찾기</h1>
@@ -107,60 +107,60 @@
 </div>
 <script>
 const L = "https://link.coupang.com/a/";
-// 2026-12-15 플랫폼별 페이지: ?ch=yt(유튜브) / clip(네이버 클립) / th(스레드). 없으면 인스타 링크.
+// 2026-12-15 플랫폼별 페이지: ?ch=yt(유튜브) / clip(네이버 클립) / th(스레드) / tt(틱톡, 12-26 subid tiktok01). 없으면 인스타 링크.
 const CH = new URLSearchParams(location.search).get("ch");
 const LINES = [
   { no: 1, title: "겨울 난방·단열", tag: "외풍·난방비", items: [
-    { n: 101, name: "창문 단열 뽁뽁이", sub: "창문 외풍 막기", url: L + "i9hFPuGBQi" , u: { yt: L + "juLa5QGjS0", clip: L + "juLmigkQOy", th: L + "juLxOIiO2S" } },
-    { n: 102, name: "실리콘 문풍지", sub: "문틈 바람 막기", url: L + "i9hIRRvLlA" , u: { yt: L + "juLbFpF0Am", clip: L + "juLmQegw7o", th: L + "juLyoZPSSa" } },
-    { n: 103, name: "탄소매트 (전기장판)", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNxPX4fc" , u: { yt: L + "juLcdOxVW8", clip: L + "juLnqfjc6K", th: L + "juLyWU9g7M" } },
-    { n: 104, name: "온수매트", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNUB37PU" , u: { yt: L + "juLcMyQTS0", clip: L + "juLnXbt1mS", th: L + "juLzudTtg4" } },
-    { n: 105, name: "석영관 히터 (신일 SEH-W800S)", sub: "발 시린 책상 밑 히터 게시물", url: L + "jnL8surzFI" , u: { yt: L + "juLdjpDhtI", clip: L + "juLou4A7KS", th: L + "juLz1ylgcK" } },
-    { n: 106, name: "충전식 손난로 (티엘팩토리 RY-HW5000)", sub: "일회용 핫팩 말고 충전 손난로 게시물", url: L + "juDWsOVkBg" , u: { yt: L + "juLdQFGB8C", clip: L + "juLo14kcbQ", th: L + "juLAziT86m" } },
-    { n: 107, name: "모란카노 듀얼 마그네틱 손난로 6000mAh", sub: "양손에 하나씩, 붙이면 하나 게시물", url: L + "juMilCawIm", u: { yt: L + "juMjulxYwS", clip: L + "juMkJnNIWG", th: L + "juMlWvvmIS" } },
+    { n: 101, name: "창문 단열 뽁뽁이", sub: "창문 외풍 막기", url: L + "i9hFPuGBQi" , u: { yt: L + "juLa5QGjS0", clip: L + "juLmigkQOy", th: L + "juLxOIiO2S", tt: L + "jM1SxjudfU" } },
+    { n: 102, name: "실리콘 문풍지", sub: "문틈 바람 막기", url: L + "i9hIRRvLlA" , u: { yt: L + "juLbFpF0Am", clip: L + "juLmQegw7o", th: L + "juLyoZPSSa", tt: L + "jM1TWaDpO8" } },
+    { n: 103, name: "탄소매트 (전기장판)", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNxPX4fc" , u: { yt: L + "juLcdOxVW8", clip: L + "juLnqfjc6K", th: L + "juLyWU9g7M", tt: L + "jM1UcQOHQW" } },
+    { n: 104, name: "온수매트", sub: "전기장판 vs 온수매트 영상", url: L + "jaUNUB37PU" , u: { yt: L + "juLcMyQTS0", clip: L + "juLnXbt1mS", th: L + "juLzudTtg4", tt: L + "jM1UzTf4Fw" } },
+    { n: 105, name: "석영관 히터 (신일 SEH-W800S)", sub: "발 시린 책상 밑 히터 게시물", url: L + "jnL8surzFI" , u: { yt: L + "juLdjpDhtI", clip: L + "juLou4A7KS", th: L + "juLz1ylgcK", tt: L + "jM1URqYW6K" } },
+    { n: 106, name: "충전식 손난로 (티엘팩토리 RY-HW5000)", sub: "일회용 핫팩 말고 충전 손난로 게시물", url: L + "juDWsOVkBg" , u: { yt: L + "juLdQFGB8C", clip: L + "juLo14kcbQ", th: L + "juLAziT86m", tt: L + "jM1U9PrHiK" } },
+    { n: 107, name: "모란카노 듀얼 마그네틱 손난로 6000mAh", sub: "양손에 하나씩, 붙이면 하나 게시물", url: L + "juMilCawIm", sc: "https://naver.me/GlRwLP2v", u: { yt: L + "juMjulxYwS", clip: L + "juMkJnNIWG", th: L + "juMlWvvmIS", tt: L + "jM1VotJLGu" } },
     { n: 108, name: "꿀템공장 끼우는 스펀지 문풍지", sub: "문풍지 추천 영상 (네이버)", url: "https://naver.me/F2Lz1Phw", u: { yt: "https://naver.me/F2Lz1Phw" } },
     { n: 109, name: "히트키퍼 문풍지 20m", sub: "문풍지 추천 영상 (네이버)", url: "https://naver.me/xy7myiwy", u: { yt: "https://naver.me/xy7myiwy" } },
     { n: 110, name: "산토초이 원터치 난방텐트 싱글", sub: "난방텐트 효과 영상 (네이버)", url: "https://naver.me/5ulpiQPq", u: { yt: "https://naver.me/5ulpiQPq" } },
     { n: 111, name: "따수미 패브릭 난방텐트 슈퍼싱글", sub: "난방텐트 효과 영상 (네이버)", url: "https://naver.me/xiL4wYXV", u: { yt: "https://naver.me/xiL4wYXV" } },
-{ n: 112, name: "에어보나 접이식 파티션 히터 (AB-992PH)", sub: "책상 밑 발 시림 파티션 히터 게시물", url: L + "jwiFW0y0CO", u: { yt: L + "jwiGbNAFTE", clip: L + "jwiGmVDw6u", th: L + "jwiGDwsn4m" } },
-{ n: 113, name: "DS 고양이 발난로 USB 풋워머 (XWIF-03)", sub: "양말 두 겹에도 발 시릴 때 게시물", url: L + "jyekN0ufJY", u: { yt: L + "jyelaa0IbA", clip: L + "jyelhXTOua", th: L + "jyeltjWdVI" } },
-{ n: 114, name: "Sorpci 온열 데스크매트 80×33cm (3단 온도조절)", sub: "책상에서 손 시릴 때 온열 매트 영상", url: L + "jzDPYyC45Y", u: { yt: L + "jzDPr4P2nQ", clip: L + "jzDQtGYLfM", th: L + "jzDQZYZc9k" } },
-{ n: 115, name: "Garrl USB 발온열기 (발 넣는 털 발난로, Garrl-394)", sub: "책상 밑 발 시릴 때 USB 발워머 영상", url: L + "jLh33mzS5Q", u: { yt: L + "jLh5BRljDE", clip: L + "jLh6pUFJVk", th: L + "jLh7ViAVYy" } },
-{ n: 116, name: "무선 USB 발열 망토 담요 (150×80cm, 3단 온도)", sub: "사무실에서 무릎·어깨 시릴 때 USB 망토 담요 영상", url: L + "jHV3edHcmO", u: { yt: L + "jHV2L8f7m0", clip: L + "jHV3pVAFC8", th: L + "jHV3AcHbum" } },
+{ n: 112, name: "에어보나 접이식 파티션 히터 (AB-992PH)", sub: "책상 밑 발 시림 파티션 히터 게시물", url: L + "jwiFW0y0CO", u: { yt: L + "jwiGbNAFTE", clip: L + "jwiGmVDw6u", th: L + "jwiGDwsn4m", tt: L + "jM1VIPdtzU" } },
+{ n: 113, name: "DS 고양이 발난로 USB 풋워머 (XWIF-03)", sub: "양말 두 겹에도 발 시릴 때 게시물", url: L + "jyekN0ufJY", u: { yt: L + "jyelaa0IbA", clip: L + "jyelhXTOua", th: L + "jyeltjWdVI", tt: L + "jM1V4IjGsm" } },
+{ n: 114, name: "Sorpci 온열 데스크매트 80×33cm (3단 온도조절)", sub: "책상에서 손 시릴 때 온열 매트 영상", url: L + "jzDPYyC45Y", u: { yt: L + "jzDPr4P2nQ", clip: L + "jzDQtGYLfM", th: L + "jzDQZYZc9k", tt: L + "jM1WoPqcYm" } },
+{ n: 115, name: "Garrl USB 발온열기 (발 넣는 털 발난로, Garrl-394)", sub: "책상 밑 발 시릴 때 USB 발워머 영상", url: L + "jLh33mzS5Q", u: { yt: L + "jLh5BRljDE", clip: L + "jLh6pUFJVk", th: L + "jLh7ViAVYy", tt: L + "jM1WMcA3au" } },
+{ n: 116, name: "무선 USB 발열 망토 담요 (150×80cm, 3단 온도)", sub: "사무실에서 무릎·어깨 시릴 때 USB 망토 담요 영상", url: L + "jHV3edHcmO", u: { yt: L + "jHV2L8f7m0", clip: L + "jHV3pVAFC8", th: L + "jHV3AcHbum", tt: L + "jM1X6yO924" } },
   ]},
   { no: 2, title: "결로·습도·곰팡이", tag: "실내 온도·습도", items: [
-    { n: 201, name: "카스 디지털 온습도계 T023 (2개)", sub: "결로·보일러 온도 영상", url: L + "js1z8eccFg" , u: { yt: L + "juLeXbxJF6", clip: L + "juLqec2kAC", th: L + "juLBGn8fF6" } },
-    { n: 202, name: "카스 디지털 온습도계 T025", sub: "가성비 1개", url: L + "js1AucV8yy" , u: { yt: L + "juLfvEFDZQ", clip: L + "juLqN4HDZA", th: L + "juLCdzMtzM" } },
-    { n: 203, name: "가습기 틈새 청소솔", sub: "가습기 청소 영상", url: L + "i9eqSRboBw" , u: { yt: L + "juLf4vDRe0", clip: L + "juLrmBQbIG", th: L + "juLCL3rVRs" } },
-    { n: 204, name: "무선 창문 물기 흡입기 (전동 스퀴지, 블랙)", sub: "창문 결로 물기 클립", url: L + "jwrIcaDiy4", u: { yt: L + "jwrIHASf00", clip: L + "jwrIQmJHeC", th: L + "jwrIZyKt0C" } },
-    { n: 205, name: "펄빈 창문 결로 흡수 테이프 (8cm×2.86m, 3개)", sub: "아침마다 창틀 물 닦을 때 결로 테이프 영상", url: L + "jBotONFKUu", u: { yt: L + "jBotGiAHam", clip: L + "jBot1NUoBE", th: L + "jBoubghRQG" } },
-    { n: 206, name: "클린코지 창틀 틈새 청소솔 (본품 1 + 리필 10개)", sub: "창틀 먼지 물티슈로 안 닦일 때 영상", url: L + "jCIh3JZhwy", u: { yt: L + "jCIhOQB9oG", clip: L + "jCIib7eL5U", th: L + "jCIikorxgy" } },
+    { n: 201, name: "카스 디지털 온습도계 T023 (2개)", sub: "결로·보일러 온도 영상", url: L + "js1z8eccFg" , u: { yt: L + "juLeXbxJF6", clip: L + "juLqec2kAC", th: L + "juLBGn8fF6", tt: L + "jM1YlLSsrk" } },
+    { n: 202, name: "카스 디지털 온습도계 T025", sub: "가성비 1개", url: L + "js1AucV8yy" , u: { yt: L + "juLfvEFDZQ", clip: L + "juLqN4HDZA", th: L + "juLCdzMtzM", tt: L + "jM1YEofx0u" } },
+    { n: 203, name: "가습기 틈새 청소솔", sub: "가습기 청소 영상", url: L + "i9eqSRboBw" , u: { yt: L + "juLf4vDRe0", clip: L + "juLrmBQbIG", th: L + "juLCL3rVRs", tt: L + "jM1YY3pV8e" } },
+    { n: 204, name: "무선 창문 물기 흡입기 (전동 스퀴지, 블랙)", sub: "창문 결로 물기 클립", url: L + "jwrIcaDiy4", u: { yt: L + "jwrIHASf00", clip: L + "jwrIQmJHeC", th: L + "jwrIZyKt0C", tt: L + "jM1ZfSzM9k" } },
+    { n: 205, name: "펄빈 창문 결로 흡수 테이프 (8cm×2.86m, 3개)", sub: "아침마다 창틀 물 닦을 때 결로 테이프 영상", url: L + "jBotONFKUu", u: { yt: L + "jBotGiAHam", clip: L + "jBot1NUoBE", th: L + "jBoubghRQG", tt: L + "jM1Z9NpJKK" } },
+    { n: 206, name: "클린코지 창틀 틈새 청소솔 (본품 1 + 리필 10개)", sub: "창틀 먼지 물티슈로 안 닦일 때 영상", url: L + "jCIh3JZhwy", u: { yt: L + "jCIhOQB9oG", clip: L + "jCIib7eL5U", th: L + "jCIikorxgy", tt: L + "jM10vqT0tE" } },
   ]},
   { no: 3, title: "동파 방지", tag: "수도·계량기", items: [
-    { n: 301, name: "코멧 동파방지 보온커버 (2개)", sub: "가성비", url: L + "js1AQNVinc" , u: { yt: L + "juLgBkPwg8", clip: L + "juLrVx10kC", th: L + "juLDAKI1gi" } },
-    { n: 302, name: "싱글레이드 수도 계량기 보온 커버", sub: "계량기 동파 영상", url: L + "js1BdEYsoK" , u: { yt: L + "juLg9PpFPE", clip: L + "juLstP5yzQ", th: L + "juLEObrMKO" } },
+    { n: 301, name: "코멧 동파방지 보온커버 (2개)", sub: "가성비", url: L + "js1AQNVinc" , u: { yt: L + "juLgBkPwg8", clip: L + "juLrVx10kC", th: L + "juLDAKI1gi", tt: L + "jM10L7S096" } },
+    { n: 302, name: "싱글레이드 수도 계량기 보온 커버", sub: "계량기 동파 영상", url: L + "js1BdEYsoK" , u: { yt: L + "juLg9PpFPE", clip: L + "juLstP5yzQ", th: L + "juLEObrMKO", tt: L + "jM101ceE4y" } },
   ]},
   { no: 4, title: "자동차 겨울템", tag: "방전·시동", items: [
-    { n: 401, name: "점프스타터", sub: "겨울 시동 안 걸릴 때", url: L + "jfrXSPVsQ0" , u: { yt: L + "juLhHiufGS", clip: L + "juLs2vAZAO", th: L + "juLFmP4ITc" } },
+    { n: 401, name: "점프스타터", sub: "겨울 시동 안 걸릴 때", url: L + "jfrXSPVsQ0" , u: { yt: L + "juLhHiufGS", clip: L + "juLs2vAZAO", th: L + "juLFmP4ITc", tt: L + "jM12cARbd6" } },
     { n: 402, name: "불스원 울트라 매직그립 스프레이 체인 300ml", sub: "스노우체인 비교 영상 (네이버)", url: "https://naver.me/5nhxGqsp", u: { yt: "https://naver.me/5nhxGqsp" } },
     { n: 403, name: "지엠지모터스 우레탄 킹스파이크 스노우체인", sub: "스노우체인 비교 영상 (네이버)", url: "https://naver.me/xrzJn1oa", u: { yt: "https://naver.me/xrzJn1oa" } },
     { n: 404, name: "벤딕트 직물 스노우삭 스노우체인", sub: "스노우체인 비교 영상 (네이버)", url: "https://naver.me/Gwfi83Ny", u: { yt: "https://naver.me/Gwfi83Ny" } },
   ]},
   { no: 5, title: "세탁·패딩 관리", tag: "패딩 빨래", items: [
-    { n: 501, name: "울샴푸 다운워시", sub: "패딩 세탁 영상", url: L + "jdNimGgMo0" , u: { yt: L + "juLiUNXCXk", clip: L + "juLur1RvnU", th: L + "juLGHJo4XI" } },
-    { n: 502, name: "울드라이어볼", sub: "건조 시간 단축", url: L + "jdNiM2pueq" , u: { yt: L + "juLjstwyxo", clip: L + "juLuZd3hfw", th: L + "juLHhELa3w" } },
-    { n: 503, name: "LKOUY 충전식 6중날 보풀제거기 (YM06)", sub: "니트 보풀 클립", url: L + "jwekK3uiey", u: { yt: L + "jweliQTQ3o", clip: L + "jwelq4pPxc", th: L + "jwelyXuGEm" } },
+    { n: 501, name: "울샴푸 다운워시", sub: "패딩 세탁 영상", url: L + "jdNimGgMo0" , u: { yt: L + "juLiUNXCXk", clip: L + "juLur1RvnU", th: L + "juLGHJo4XI", tt: L + "jM12Asivam" } },
+    { n: 502, name: "울드라이어볼", sub: "건조 시간 단축", url: L + "jdNiM2pueq" , u: { yt: L + "juLjstwyxo", clip: L + "juLuZd3hfw", th: L + "juLHhELa3w", tt: L + "jM12TSjLgG" } },
+    { n: 503, name: "LKOUY 충전식 6중날 보풀제거기 (YM06)", sub: "니트 보풀 클립", url: L + "jwekK3uiey", u: { yt: L + "jweliQTQ3o", clip: L + "jwelq4pPxc", th: L + "jwelyXuGEm", tt: L + "jM13aRuJvo" } },
   ]},
   { no: 6, title: "송년회 시즌", tag: "다음 날 운전 전", items: [
-    { n: 601, name: "휴대용 음주측정기 Mankiw", sub: "숙취 운전 영상", url: L + "jthLhPRYvk" , u: { yt: L + "juLj1LKggK", clip: L + "juLvwenceO", th: L + "juLHQLUwIm" } },
-    { n: 602, name: "CozyTemp 음주측정기", sub: "가성비", url: L + "jthLLCTPS8" , u: { yt: L + "juLky1V4fs", clip: L + "juLv4D5UZM", th: L + "juLIpPm5Gm" } },
+    { n: 601, name: "휴대용 음주측정기 Mankiw", sub: "숙취 운전 영상", url: L + "jthLhPRYvk" , u: { yt: L + "juLj1LKggK", clip: L + "juLvwenceO", th: L + "juLHQLUwIm", tt: L + "jM13rfgpVI" } },
+    { n: 602, name: "CozyTemp 음주측정기", sub: "가성비", url: L + "jthLLCTPS8" , u: { yt: L + "juLky1V4fs", clip: L + "juLv4D5UZM", th: L + "juLIpPm5Gm", tt: L + "jM13NIPXy0" } },
   ]},
   { no: 7, title: "홈트", tag: "집에서 운동", items: [
-    { n: 701, name: "홈트 요가매트", sub: "홈트 영상", url: L + "i9hLRxssNg" , u: { yt: L + "juLk6pGdIi", clip: L + "juLwB2NGSq", th: L + "juLIYk5DK8" } },
+    { n: 701, name: "홈트 요가매트", sub: "홈트 영상", url: L + "i9hLRxssNg" , u: { yt: L + "juLk6pGdIi", clip: L + "juLwB2NGSq", th: L + "juLIYk5DK8", tt: L + "jM1336Faqy" } },
   ]},
   { no: 8, title: "욕실·배수구 청소", tag: "물 천천히 내려갈 때", items: [
-    { n: 801, name: "인앳홈 배수구 청소 클리너 후크 47cm (6개)", sub: "배수구 막힘 꿀템 2가지 영상 1번", url: L + "jMDPcfvHjM", u: { yt: L + "jMDPWpGX8e", clip: L + "jMDQF6lgNo", th: L + "jMD7L9K2SW" } },
-    { n: 802, name: "스피세프 배수구 머리카락 집게 90cm 세트", sub: "배수구 막힘 꿀템 2가지 영상 2번", url: L + "jMDTtmRbzM", u: { yt: L + "jMDUda5u5k", clip: L + "jMDUW831i0", th: L + "jMDVGEVy1I" } },
+    { n: 801, name: "인앳홈 배수구 청소 클리너 후크 47cm (6개)", sub: "배수구 막힘 꿀템 2가지 영상 1번", url: L + "jMDPcfvHjM", u: { yt: L + "jMDPWpGX8e", clip: L + "jMDQF6lgNo", th: L + "jMD7L9K2SW", tt: L + "jM14pJnNqC" } },
+    { n: 802, name: "스피세프 배수구 머리카락 집게 90cm 세트", sub: "배수구 막힘 꿀템 2가지 영상 2번", url: L + "jMDTtmRbzM", u: { yt: L + "jMDUda5u5k", clip: L + "jMDUW831i0", th: L + "jMDVGEVy1I", tt: L + "jM14JGNSAC" } },
     { n: 803, name: "브이텍 타일 줄눈 마카펜 VT-015 화이트 10ml (리필 펜촉 2개)", sub: "누런 욕실 줄눈 꿀템 영상 (네이버)", url: "https://naver.me/xXnRc8SB", u: { yt: "https://naver.me/xXnRc8SB", clip: "https://naver.me/xXnRc8SB", th: "https://naver.me/xXnRc8SB" } },
   ]},
 ];
@@ -178,7 +178,8 @@ const newest = ALL.map(x => x.d).filter(Boolean).sort().pop();
 const $ = id => document.getElementById(id);
 const list = $("list"), q = $("q"), empty = $("empty"), count = $("count"), allBtn = $("all"), chips = $("chips");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const linkOf = it => (CH && it.u && it.u[CH]) || it.url;
+// 2026-12-26 같은 제품이 쇼핑커넥트에 있으면(sc) 모든 채널에서 sc 먼저(주문당 수익 쿠팡 약 300원 vs 네이버 약 6,700원)
+const linkOf = it => it.sc || (CH && it.u && it.u[CH]) || it.url;
 list.innerHTML = ALL.map(it => {
   const href = linkOf(it), nv = /naver\./.test(href);
   const img = it.img || (IMG.includes(it.n) ? `img/${it.n}.jpg` : "");
